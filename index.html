@@ -312,6 +312,57 @@ footer a{color:#bca5ff;text-decoration:none}
   </div>
 </section>
 
+
+<section id="arcade">
+  <div class="eyebrow">JUEGA GRATIS</div>
+  <h2 class="section-title">🕹️ ARCADE ZONE</h2>
+  <p class="subtitle">Tus recreativas favoritas, directamente en Utiel Game Zone.</p>
+
+  <div class="products">
+    <article class="product">
+      <div style="font-size:65px;text-align:center;padding:35px;background:#17132c">🚀</div>
+      <div class="product-info">
+        <span class="tag">ARCADE</span>
+        <h3>Space Defender</h3>
+        <p>Defiende la galaxia y consigue puntos.</p>
+        <button class="add" onclick="playGame('space')">JUGAR GRATIS</button>
+      </div>
+    </article>
+    <article class="product">
+      <div style="font-size:65px;text-align:center;padding:35px;background:#102527">🐍</div>
+      <div class="product-info">
+        <span class="tag">CLÁSICO</span>
+        <h3>Neon Snake</h3>
+        <p>Come, crece y evita chocarte.</p>
+        <button class="add" onclick="playGame('snake')">JUGAR GRATIS</button>
+      </div>
+    </article>
+    <article class="product">
+      <div style="font-size:65px;text-align:center;padding:35px;background:#29162b">🕹️</div>
+      <div class="product-info">
+        <span class="tag">PLATAFORMAS</span>
+        <h3>Pixel Jump</h3>
+        <p>Salta obstáculos y recoge monedas.</p>
+        <button class="add" onclick="playGame('jump')">JUGAR GRATIS</button>
+      </div>
+    </article>
+  </div>
+
+  <div style="background:#141421;border:1px solid #8b5cf6;
+  border-radius:15px;padding:20px;margin-top:30px;text-align:center">
+    <h3 id="game-title">ELIGE TU MINIJUEGO</h3>
+    <p id="game-score" style="color:#22d3ee;margin:10px">Puntuación: 0</p>
+    <canvas id="game" width="600" height="340"
+      style="width:100%;max-width:600px;background:#080812;
+      border:1px solid #8b5cf6;border-radius:10px;
+      touch-action:pan-y"></canvas>
+    <p id="game-help" style="color:#aaa;margin:12px">
+      Selecciona un juego para comenzar.
+    </p>
+    <button class="add" onclick="restartGame()">REINICIAR</button>
+  </div>
+</section>
+
 <footer id="contacto">
   <div class="footer-content">
     <div>
@@ -470,6 +521,265 @@ function showToast(message){
 
 renderProducts();
 updateCart();
+
+  
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let gameType = "";
+let running = false;
+let score = 0;
+let player = {x:280,y:280};
+let objects = [];
+let keys = {};
+let frame = 0;
+let animation;
+
+function playGame(type){
+  gameType = type;
+  restartGame();
+}
+
+function restartGame(){
+  if(!gameType){
+    gameType = "space";
+  }
+
+  cancelAnimationFrame(animation);
+  running = true;
+  score = 0;
+  frame = 0;
+  objects = [];
+
+  player = gameType === "space"
+    ? {x:280,y:290}
+    : gameType === "snake"
+    ? {x:10,y:10,dx:1,dy:0,body:[{x:10,y:10}]}
+    : {x:60,y:260,vy:0};
+
+  const titles = {
+    space:"🚀 SPACE DEFENDER",
+    snake:"🐍 NEON SNAKE",
+    jump:"🕹️ PIXEL JUMP"
+  };
+
+  const help = {
+    space:"Usa ← → para moverte y ESPACIO para disparar.",
+    snake:"Usa las flechas del teclado para moverte.",
+    jump:"Pulsa ESPACIO o toca la pantalla para saltar."
+  };
+
+  document.getElementById("game-title").textContent=titles[gameType];
+  document.getElementById("game-help").textContent=help[gameType];
+
+  if(gameType==="space"){
+    for(let i=0;i<5;i++){
+      objects.push({x:60+i*110,y:45,speed:1.2});
+    }
+  }
+
+  draw();
+}
+
+document.addEventListener("keydown",e=>{
+  keys[e.key.toLowerCase()]=true;
+
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key)){
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("keyup",e=>{
+  keys[e.key.toLowerCase()]=false;
+});
+
+canvas.addEventListener("pointerdown",()=>{
+  if(gameType==="jump" && running && player.y>=260){
+    player.vy=-12;
+  }
+});
+
+function finish(){
+  running=false;
+  cancelAnimationFrame(animation);
+  ctx.fillStyle="white";
+  ctx.font="25px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("¡FIN DE LA PARTIDA!",300,155);
+  ctx.font="17px Arial";
+  ctx.fillText("Puntuación: "+score,300,190);
+  document.getElementById("game-help").textContent=
+    "Pulsa REINICIAR para volver a jugar.";
+}
+
+function draw(){
+  if(!running)return;
+
+  ctx.fillStyle="#080812";
+  ctx.fillRect(0,0,600,340);
+
+  if(gameType==="space") spaceGame();
+  if(gameType==="snake") snakeGame();
+  if(gameType==="jump") jumpGame();
+
+  document.getElementById("game-score").textContent=
+    "Puntuación: "+score;
+
+  if(running) animation=requestAnimationFrame(draw);
+}
+
+function spaceGame(){
+  frame++;
+
+  ctx.fillStyle="#22d3ee";
+  ctx.fillRect(player.x,290,38,25);
+
+  if(keys["arrowleft"])player.x-=5;
+  if(keys["arrowright"])player.x+=5;
+  player.x=Math.max(0,Math.min(562,player.x));
+
+  if(keys[" "] && frame%12===0){
+    objects.push({x:player.x+16,y:275,shot:true});
+  }
+
+  objects.forEach(o=>{
+    if(o.shot){
+      o.y-=7;
+      ctx.fillStyle="#a78bfa";
+      ctx.fillRect(o.x,o.y,5,13);
+    }else{
+      o.x+=Math.sin(frame/25+o.y)*1.5;
+      o.y+=o.speed;
+      ctx.fillStyle="#f472b6";
+      ctx.font="24px Arial";
+      ctx.fillText("👾",o.x,o.y+20);
+    }
+  });
+
+  for(let i=objects.length-1;i>=0;i--){
+    const o=objects[i];
+
+    if(o.shot){
+      const target=objects.findIndex(e=>
+        !e.shot && Math.abs(e.x-o.x)<25 &&
+        Math.abs(e.y-o.y)<25
+      );
+      if(target>=0){
+        objects.splice(target,1);
+        objects.splice(i,1);
+        score+=10;
+        continue;
+      }
+    }else if(o.y>285){
+      finish();
+    }
+  }
+
+  objects=objects.filter(o=>o.y>-20);
+
+  if(objects.length===0){
+    score+=50;
+    for(let i=0;i<5;i++){
+      objects.push({x:50+i*110,y:30,speed:1.5});
+    }
+  }
+}
+
+function snakeGame(){
+  frame++;
+
+  if(frame%9===0){
+    if(keys["arrowup"] && player.dy!==1){player.dx=0;player.dy=-1}
+    if(keys["arrowdown"] && player.dy!==-1){player.dx=0;player.dy=1}
+    if(keys["arrowleft"] && player.dx!==1){player.dx=-1;player.dy=0}
+    if(keys["arrowright"] && player.dx!==-1){player.dx=1;player.dy=0}
+
+    const head={
+      x:player.x+player.dx,
+      y:player.y+player.dy
+    };
+
+    if(head.x<0||head.x>=30||head.y<0||head.y>=17||
+      player.body.some(p=>p.x===head.x&&p.y===head.y)){
+      finish();
+      return;
+    }
+
+    player.x=head.x;
+    player.y=head.y;
+    player.body.unshift(head);
+
+    if(head.x===player.foodX && head.y===player.foodY){
+      score+=10;
+      newFood();
+    }else{
+      player.body.pop();
+    }
+  }
+
+  ctx.fillStyle="#22d3ee";
+  player.body.forEach(p=>ctx.fillRect(p.x*20,p.y*20,18,18));
+
+  ctx.fillStyle="#fb7185";
+  ctx.fillText("●",player.foodX*20,player.foodY*20+17);
+}
+
+function newFood(){
+  player.foodX=Math.floor(Math.random()*29);
+  player.foodY=Math.floor(Math.random()*16);
+}
+
+function jumpGame(){
+  frame++;
+
+  player.vy+=0.55;
+  player.y+=player.vy;
+
+  if(player.y>260){
+    player.y=260;
+    player.vy=0;
+  }
+
+  if((keys[" "]||keys["arrowup"])&&player.y>=260){
+    player.vy=-12;
+    keys[" "] = false;
+    keys["arrowup"] = false;
+  }
+
+  if(frame%85===0){
+    objects.push({x:610,y:275});
+  }
+
+  ctx.fillStyle="#8b5cf6";
+  ctx.fillRect(0,290,600,50);
+
+  ctx.fillStyle="#22d3ee";
+  ctx.fillRect(60,player.y,30,30);
+
+  objects.forEach(o=>{
+    o.x-=4;
+    ctx.fillStyle="#fb7185";
+    ctx.fillRect(o.x,o.y,25,25);
+
+    if(o.x<90&&o.x>55&&player.y>245){
+      finish();
+    }
+
+    if(o.x<-30){
+      o.passed=true;
+      score+=10;
+    }
+  });
+
+  objects=objects.filter(o=>o.x>-30);
+}
+
+// Preparar la serpiente
+const originalRestart=restartGame;
+restartGame=function(){
+  originalRestart();
+  if(gameType==="snake")newFood();
+};
 </script>
 </body>
 </html>
