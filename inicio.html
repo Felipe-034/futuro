@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinarcas Tech | Reparación y Mantenimiento Informático</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <header>
+        <div class="contenedor nav-flex">
+            <div class="logo">💻 Sinarcas<span>Tech</span></div>
+            <nav>
+                <a href="#servicios">Servicios</a>
+                <a href="#zona">Servicio a Domicilio</a>
+                <a href="#contacto" class="btn-nav">Pedir Presupuesto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+        <div class="contenedor">
+            <h1>Reparación y Mantenimiento Informático en Sinarcas</h1>
+            <p>Soluciones rápidas y de confianza para ordenadores, portátiles, móviles y redes domésticas o de empresa. Sin tener que desplazarte fuera del pueblo.</p>
+            <div class="hero-botones">
+                <a href="#contacto" class="btn-primario">Solicitar Diagnóstico</a>
+                <a href="tel:+34600000000" class="btn-secundario">📞 Llamar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="contenedor seccion">
+        <h2 class="titulo-seccion">Nuestros Servicios</h2>
+        <div class="grid-servicios">
+            <div class="tarjeta">
+                <div class="icono">🖥️</div>
+                <h3>Reparación de PC y Portátiles</h3>
+                <p>Cambio de pantallas, baterías, teclados, conectores de carga y reparación de placas base.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="icono">🚀</div>
+                <h3>Puesta a Punto y Limpieza</h3>
+                <p>Eliminación de virus, limpieza interna de polvo, cambio de pasta térmica y ampliación a discos SSD.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="icono">📱</div>
+                <h3>Móviles y Tablets</h3>
+                <p>Sustitución de pantallas rotas, baterías agotadas y recuperación de datos o configuración inicial.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="icono">🏢</div>
+                <h3>Mantenimiento a Empresas y WiFi</h3>
+                <p>Soporte técnico para comercios locales, mejora de cobertura WiFi en casa y copias de seguridad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Local (Sinarcas y comarca) -->
+    <section id="zona" class="zona-local">
+        <div class="contenedor zona-flex">
+            <div>
+                <h2>Asistencia Técnica Local en Sinarcas</h2>
+                <p>Evita viajes innecesarios a Utiel, Requena o Valencia. Ofrecemos recogida y entrega gratuita en todo el casco urbano de <strong>Sinarcas</strong> y asistencia a domicilio para configuración de impresoras, routers o equipos de sobremesa.</p>
+                <ul class="lista-ventajas">
+                    <li>✅ Diagnóstico transparente antes de reparar</li>
+                    <li>✅ Trato cercano y garantía en todas las piezas</li>
+                    <li>✅ Atención urgente para autónomos y comercios locales</li>
+                </ul>
+            </div>
+            <div class="caja-horario">
+                <h3>📍 Punto de Atención</h3>
+                <p><strong>Ubicación:</strong> Sinarcas (Valencia)</p>
+                <p><strong>Horario:</strong> Lunes a Viernes de 9:30 a 14:00 y de 16:30 a 20:00</p>
+                <p><strong>Urgencias:</strong> Sábados mañana con cita previa</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto / Avería -->
+    <section id="contacto" class="contenedor seccion">
+        <h2 class="titulo-seccion">Cuéntanos qué le ocurre a tu equipo</h2>
+        <form id="form-averia" class="formulario">
+            <div class="campo">
+                <label for="nombre">Tu nombre</label>
+                <input type="text" id="nombre" required placeholder="Ej. Carlos Martínez">
+            </div>
+            <div class="campo">
+                <label for="telefono">Teléfono o WhatsApp</label>
+                <input type="tel" id="telefono" required placeholder="Ej. 612 345 678">
+            </div>
+            <div class="campo">
+                <label for="dispositivo">Tipo de dispositivo</label>
+                <select id="dispositivo">
+                    <option value="Ordenador Portátil">Ordenador Portátil</option>
+                    <option value="PC de Sobremesa">PC de Sobremesa</option>
+                    <option value="Teléfono Móvil / Tablet">Teléfono Móvil / Tablet</option>
+                    <option value="Red WiFi / Impresora">Red WiFi / Impresora</option>
+                    <option value="Mantenimiento Empresa">Mantenimiento Empresa</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="problema">Descripción del problema</label>
+                <textarea id="problema" rows="4" required placeholder="Ej. El portátil va muy lento al encender o tiene la pantalla rota..."></textarea>
+            </div>
+            <button type="submit" class="btn-primario btn-full">Enviar Consulta</button>
+            <p id="mensaje-confirmacion" class="oculto"></p>
+        </form>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>© 2026 SinarcasTech - Servicio Técnico Informático en Sinarcas, Valencia.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
