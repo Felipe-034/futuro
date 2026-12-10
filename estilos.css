@@ -1,0 +1,258 @@
+:root {
+    --azul-oscuro: #0f172a;
+    --azul-primario: #2563eb;
+    --azul-hover: #1d4ed8;
+    --gris-fondo: #f8fafc;
+    --texto: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--texto);
+    background-color: var(--gris-fondo);
+    line-height: 1.6;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Cabecera */
+header {
+    background-color: var(--azul-oscuro);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.btn-nav {
+    background-color: var(--azul-primario);
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: white;
+    padding: 4.5rem 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    color: #e2e8f0;
+    font-size: 1.1rem;
+}
+
+.hero-botones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-primario, .btn-secundario {
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primario {
+    background-color: var(--azul-primario);
+    color: white;
+}
+
+.btn-primario:hover {
+    background-color: var(--azul-hover);
+}
+
+.btn-secundario {
+    background-color: white;
+    color: var(--azul-oscuro);
+}
+
+/* Secciones y Cuadrícula */
+.seccion {
+    padding: 4rem 1.5rem;
+}
+
+.titulo-seccion {
+    text-align: center;
+    font-size: 1.9rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 2.5rem;
+}
+
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta {
+    background: white;
+    padding: 1.8rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--azul-primario);
+}
+
+.icono {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.tarjeta h3 {
+    color: var(--azul-oscuro);
+    margin-bottom: 0.6rem;
+}
+
+/* Zona Local */
+.zona-local {
+    background-color: #e2e8f0;
+    padding: 4rem 0;
+}
+
+.zona-flex {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    align-items: center;
+}
+
+.lista-ventajas {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.lista-ventajas li {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.caja-horario {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.caja-horario h3 {
+    color: var(--azul-oscuro);
+    margin-bottom: 1rem;
+}
+
+.caja-horario p {
+    margin-bottom: 0.6rem;
+}
+
+/* Formulario */
+.formulario {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.campo {
+    margin-bottom: 1.2rem;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--azul-oscuro);
+}
+
+.campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+#mensaje-confirmacion {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.oculto {
+    display: none;
+}
+
+footer {
+    background-color: var(--azul-oscuro);
+    color: #94a3b8;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    nav a { margin-left: 0.8rem; font-size: 0.9rem; }
+}
