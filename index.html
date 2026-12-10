@@ -1,510 +1,475 @@
+
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VENDIMIA GAMER | Tienda de Videojuegos & Cultura Geek en Utiel</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Outfit & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        bobal: {
-                            950: '#0d0614', // Fondo principal oscuro elegante
-                            900: '#160b24',
-                            800: '#27123d',
-                            600: '#6b21a8', // Púrpura uva Bobal
-                            500: '#9333ea',
-                        },
-                        neon: {
-                            cyan: '#06b6d4',
-                            pink: '#ec4899',
-                            lime: '#84cc16'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0d0614;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        .glass-card {
-            background: rgba(39, 18, 61, 0.35);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glass-nav {
-            background: rgba(13, 6, 20, 0.8);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .game-card:hover .game-img {
-            transform: scale(1.06);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0d0614;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #6b21a8;
-            border-radius: 4px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utiel Game Zone | Gaming Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090912;
+  --panel:#141421;
+  --purple:#8b5cf6;
+  --cyan:#22d3ee;
+  --white:#f7f5ff;
+  --muted:#a5a2b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#0b0b16ed;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff12;
+  padding:17px 7%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-family:Orbitron,sans-serif;
+  font-weight:900;font-size:21px;
+  color:white;text-decoration:none;
+}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:#d6d3e6;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--cyan)}
+.cart-button{
+  background:var(--purple);color:white;
+  padding:11px 17px;border-radius:10px;
+  border:0;font-weight:700;cursor:pointer;
+}
+.hero{
+  min-height:530px;padding:90px 8%;
+  display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,#090912 5%,#090912e8 43%,#09091244),
+  url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1800') center/cover;
+}
+.hero-content{max-width:620px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:800}
+h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(38px,6vw,67px);
+  line-height:1.13;margin:20px 0;
+}
+h1 span{color:var(--purple)}
+.hero p{color:#c5c2d6;line-height:1.8;max-width:480px}
+.primary{
+  display:inline-block;margin-top:27px;
+  background:linear-gradient(100deg,#8b5cf6,#5267f5);
+  color:white;text-decoration:none;
+  padding:15px 24px;border-radius:9px;
+  font-weight:800;box-shadow:0 0 25px #8b5cf655;
+}
+section{padding:75px 8%}
+.section-title{
+  font-family:Orbitron,sans-serif;
+  font-size:27px;margin-bottom:12px;
+}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:30px}
+.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:28px;
+}
+.category{
+  background:var(--panel);padding:24px;
+  border:1px solid #ffffff12;border-radius:14px;
+  text-align:center;cursor:pointer;transition:.25s;
+}
+.category:hover{
+  border-color:var(--purple);
+  transform:translateY(-5px);
+  background:#211936;
+}
+.category .emoji{font-size:35px;margin-bottom:12px}
+.category strong{font-size:14px}
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin-bottom:25px;
+}
+input,select{
+  background:var(--panel);color:white;
+  border:1px solid #ffffff20;
+  padding:13px 15px;border-radius:9px;
+  outline:none;font:inherit;
+}
+input{flex:1;min-width:190px}
+select{min-width:155px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+.product{
+  background:var(--panel);
+  border:1px solid #ffffff12;
+  border-radius:15px;overflow:hidden;
+  transition:.3s;position:relative;
+}
+.product:hover{
+  transform:translateY(-7px);
+  border-color:#8b5cf6;
+  box-shadow:0 12px 35px #8b5cf622;
+}
+.product img{
+  width:100%;height:190px;object-fit:cover;
+  background:#202033;
+}
+.product-info{padding:17px}
+.tag{
+  display:inline-block;color:var(--cyan);
+  font-size:10px;letter-spacing:1px;
+  margin-bottom:9px;font-weight:800;
+}
+.product h3{font-size:15px;margin-bottom:8px}
+.product p{font-size:12px;color:var(--muted);margin-bottom:15px}
+.price-row{display:flex;justify-content:space-between;align-items:center}
+.price{font-size:20px;font-weight:800;color:#c4b5fd}
+.add{
+  background:#8b5cf6;color:white;
+  border:0;border-radius:8px;
+  padding:10px 12px;cursor:pointer;font-weight:700;
+}
+.add:hover{background:#7042d7}
+.badge{
+  position:absolute;top:12px;left:12px;
+  background:#ef476f;padding:6px 9px;
+  border-radius:5px;font-size:10px;font-weight:800;
+}
+.promo{
+  background:linear-gradient(110deg,#301a5d,#111c3a);
+  border:1px solid #8b5cf655;
+  border-radius:20px;padding:40px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+.promo h2{font-family:Orbitron;font-size:27px;margin:12px 0}
+.promo p{color:#ccc;line-height:1.7}
+footer{
+  background:#07070e;padding:40px 8%;
+  border-top:1px solid #ffffff12;
+  color:var(--muted);font-size:13px;
+}
+.footer-content{
+  display:flex;justify-content:space-between;
+  gap:25px;flex-wrap:wrap;
+}
+footer h3{color:white;margin-bottom:12px}
+footer p{line-height:2}
+footer a{color:#bca5ff;text-decoration:none}
+.overlay{
+  position:fixed;inset:0;background:#000b;
+  z-index:20;display:none;
+}
+.overlay.open{display:block}
+.cart{
+  position:fixed;right:0;top:0;height:100%;
+  width:min(420px,100%);background:#12121f;
+  z-index:21;padding:25px;overflow-y:auto;
+  transform:translateX(100%);transition:.3s;
+}
+.cart.open{transform:translateX(0)}
+.cart-header{
+  display:flex;justify-content:space-between;
+  margin-bottom:25px;align-items:center;
+}
+.close{
+  background:none;color:white;border:0;
+  font-size:27px;cursor:pointer;
+}
+.cart-item{
+  display:flex;justify-content:space-between;
+  gap:10px;padding:15px 0;
+  border-bottom:1px solid #ffffff15;
+}
+.cart-item small{color:var(--muted)}
+.remove{background:none;color:#fb7185;border:0;cursor:pointer}
+.total{font-size:23px;font-weight:800;margin:25px 0}
+.checkout{
+  width:100%;padding:14px;
+  border:0;border-radius:9px;
+  background:var(--purple);color:white;
+  font-weight:800;cursor:pointer;
+}
+.empty{color:var(--muted);padding:30px 0}
+.toast{
+  position:fixed;bottom:25px;left:50%;
+  transform:translateX(-50%);
+  background:#27213d;border:1px solid var(--purple);
+  padding:14px 22px;border-radius:10px;
+  display:none;z-index:30;
+}
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ nav{gap:10px}
+ nav a{font-size:11px}
+ nav a:nth-child(2){display:none}
+ .logo{font-size:15px}
+ .hero{padding:70px 7%;min-height:470px}
+ section{padding:55px 6%}
+ .products{gap:12px}
+ .product img{height:135px}
+ .product-info{padding:12px}
+ .product h3{font-size:13px}
+ .price{font-size:16px}
+ .add{font-size:11px;padding:9px}
+ .promo{padding:25px}
+}
+</style>
 </head>
-<body class="antialiased selection:bg-neon-pink selection:text-white">
+<body>
 
-    <!-- NAVBAR -->
-    <nav class="glass-nav fixed w-full z-40 top-0 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-neon-pink to-neon-cyan p-0.5 shadow-lg shadow-purple-500/20 group-hover:rotate-12 transition-transform">
-                        <div class="w-full h-full bg-bobal-950 rounded-[10px] flex items-center justify-center">
-                            <i data-lucide="gamepad-2" class="text-neon-cyan w-6 h-6"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-xl tracking-wider text-white block leading-none">VENDIMIA</span>
-                        <span class="font-display text-xs tracking-[0.25em] text-neon-pink font-bold">GAMER • UTIEL</span>
-                    </div>
-                </a>
+<header>
+  <a href="#" class="logo">UTIEL <span>GAME ZONE</span></a>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#categorias">Plataformas</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="cart-button" onclick="openCart()">
+    🛒 <span id="cart-count">0</span>
+  </button>
+</header>
 
-                <!-- Links Desktop -->
-                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                    <a href="#catalogo" class="hover:text-white transition-colors">Catálogo</a>
-                    <a href="#tasador" class="hover:text-neon-cyan transition-colors flex items-center gap-1">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Plan Renove
-                    </a>
-                    <a href="#torneos" class="hover:text-neon-pink transition-colors">Torneos Locales</a>
-                    <a href="#ubicacion" class="hover:text-white transition-colors">La Tienda</a>
-                </div>
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">TU TIENDA GAMING EN UTIEL</div>
+    <h1>JUEGA.<br>COMPITE.<br><span>CONQUISTA.</span></h1>
+    <p>
+      Descubre los mejores videojuegos, accesorios
+      y ofertas gaming. Tu próxima aventura está
+      mucho más cerca de lo que imaginas.
+    </p>
+    <a href="#catalogo" class="primary">EXPLORAR CATÁLOGO →</a>
+  </div>
+</div>
 
-                <!-- Carrito Botón -->
-                <div class="flex items-center gap-4">
-                    <button onclick="toggleCart()" class="relative p-2.5 rounded-xl glass-card hover:bg-white/10 transition-all group">
-                        <i data-lucide="shopping-bag" class="w-5 h-5 text-slate-200 group-hover:text-neon-cyan transition-colors"></i>
-                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-neon-pink text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
-        <!-- Luces de fondo ambientales -->
-        <div class="absolute top-20 left-1/4 w-96 h-96 bg-bobal-600/30 rounded-full blur-[128px] -z-10"></div>
-        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-neon-cyan/20 rounded-full blur-[128px] -z-10"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-semibold text-neon-cyan mb-6 border border-cyan-500/20">
-                <span class="w-2 h-2 rounded-full bg-neon-lime animate-pulse"></span>
-                Abierto hoy en Calle Real, Utiel • Recogida en 15 min
-            </div>
-            
-            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
-                Donde la tradición de <span class="text-white">Utiel</span><br>
-                sube de <span class="gradient-text">Nivel.</span>
-            </h1>
-            
-            <p class="max-w-2xl mx-auto text-slate-400 text-lg sm:text-xl mb-10 font-light">
-                Tu punto de encuentro gaming en la comarca Utiel-Requena. Novedades físicas, joyas retro, reparación de consolas y torneos cada viernes.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#catalogo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-bobal-500 to-neon-pink font-semibold text-white shadow-lg shadow-pink-500/25 hover:opacity-90 transition-all flex items-center justify-center gap-2">
-                    Explorar Catálogo <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-                <a href="#tasador" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card hover:bg-white/10 font-semibold text-slate-200 transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="coins" class="w-4 h-4 text-neon-cyan"></i> Vender mis juegos
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CATÁLOGO INTERACTIVO -->
-    <section id="catalogo" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-2">Stock en Tienda</h2>
-                <p class="text-slate-400">Disponibilidad real en nuestra tienda física de Utiel.</p>
-            </div>
-
-            <!-- Filtros y Buscador -->
-            <div class="flex flex-wrap items-center gap-3">
-                <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchInput" onkeyup="filterGames()" placeholder="Buscar juego..." class="pl-10 pr-4 py-2 rounded-xl glass-card text-sm text-white placeholder-slate-400 focus:outline-none focus:border-neon-cyan w-48 sm:w-64">
-                </div>
-                <div class="flex gap-1.5 bg-bobal-900/80 p-1 rounded-xl border border-white/5" id="filter-buttons">
-                    <button onclick="setPlatform('ALL', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-bobal-600 text-white transition-all">Todos</button>
-                    <button onclick="setPlatform('PS5', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">PS5</button>
-                    <button onclick="setPlatform('Switch', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Switch</button>
-                    <button onclick="setPlatform('Retro', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Retro</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Grid de Juegos (Generado por JS) -->
-        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Tarjetas dinámicas -->
-        </div>
-    </section>
-
-    <!-- SECCIÓN ORIGINAL: TASADOR PLAN RENOVE -->
-    <section id="tasador" class="py-20 relative">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-purple-500/20 relative overflow-hidden">
-                <div class="absolute -right-20 -top-20 w-64 h-64 bg-neon-cyan/10 rounded-full blur-3xl"></div>
-                
-                <div class="grid md:grid-cols-2 gap-10 items-center">
-                    <div>
-                        <span class="text-neon-cyan font-display text-xs font-bold tracking-widest uppercase mb-2 block">Economía Circular Gamer</span>
-                        <h2 class="font-display text-3xl font-bold mb-4">¿Ya te lo has pasado? Tráelo a Utiel.</h2>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Calcula al instante cuánto te damos en vale de tienda o efectivo por tus juegos y consolas antiguos. Sin esperas ni envíos.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neon-lime"></i> +15% extra si eliges saldo en tienda</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neon-lime"></i> Aceptamos consolas clásicas (PS1, SNES, GameBoy)</li>
-                        </ul>
-                    </div>
-
-                    <!-- Calculadora Interactiva -->
-                    <div class="bg-bobal-950/80 p-6 rounded-2xl border border-white/10 space-y-4">
-                        <div>
-                            <label class="block text-xs text-slate-400 mb-1.5">Tipo de artículo</label>
-                            <select id="trade-type" onchange="calculateTrade()" class="w-full bg-bobal-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan">
-                                <option value="35">Juego Novedad (PS5 / Switch / Xbox)</option>
-                                <option value="15">Juego Catálogo Anterior (PS4 / Switch)</option>
-                                <option value="140">Consola Actual (Switch OLED / PS5)</option>
-                                <option value="55">Consola Retro (GameBoy / PS2 / N64)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs text-slate-400 mb-1.5">Estado del producto</label>
-                            <select id="trade-condition" onchange="calculateTrade()" class="w-full bg-bobal-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan">
-                                <option value="1.15">Precintado / Como nuevo con caja</option>
-                                <option value="1.0">Buen estado (con caja original)</option>
-                                <option value="0.7">Sin caja / Marcas de uso</option>
-                            </select>
-                        </div>
-
-                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 block">Valor estimado en Vale:</span>
-                                <span id="trade-result" class="font-display text-3xl font-bold text-neon-lime">40.25 €</span>
-                            </div>
-                            <button onclick="showToast('¡Tasación guardada! Enséñala en mostrador en Calle Real.')" class="px-4 py-2.5 rounded-xl bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan hover:text-bobal-950 font-semibold text-xs transition-all">
-                                Reservar Tasación
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TORNEOS Y COMUNIDAD UTIEL -->
-    <section id="torneos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <h2 class="font-display text-3xl font-bold mb-3">Zona Arena • Eventos en Utiel</h2>
-            <p class="text-slate-400 text-sm">Disponemos de 4 puestos competitivos de alta tasa de refresco en la trastienda. ¡Apúntate!</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-            <!-- Torneo 1 -->
-            <div class="glass-card p-6 rounded-2xl border-t-2 border-t-neon-pink flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="px-2.5 py-1 rounded-md bg-pink-500/20 text-neon-pink text-xs font-bold">VIERNES • 18:00h</span>
-                        <span class="text-xs text-slate-400">12/16 plazas</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold mb-2">Torneo EA Sports FC 26</h3>
-                    <p class="text-slate-400 text-sm mb-6">Eliminatoria directa 1vs1. Premio: Tarjeta regalo de 40€ + Trofeo Vendimia.</p>
-                </div>
-                <button onclick="registerTournament(this, 'EA Sports FC 26')" class="w-full py-2.5 rounded-xl border border-neon-pink/50 text-neon-pink hover:bg-neon-pink hover:text-white font-semibold text-sm transition-all">
-                    Inscribirme Gratis
-                </button>
-            </div>
-
-            <!-- Torneo 2 -->
-            <div class="glass-card p-6 rounded-2xl border-t-2 border-t-neon-cyan flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-neon-cyan text-xs font-bold">SÁBADO • 11:30h</span>
-                        <span class="text-xs text-slate-400">8/12 plazas</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold mb-2">Mario Kart 8 Deluxe</h3>
-                    <p class="text-slate-400 text-sm mb-6">Torneo familiar y amateur en pantalla gigante. 150cc sin objetos locos.</p>
-                </div>
-                <button onclick="registerTournament(this, 'Mario Kart 8')" class="w-full py-2.5 rounded-xl border border-neon-cyan/50 text-neon-cyan hover:bg-neon-cyan hover:text-bobal-950 font-semibold text-sm transition-all">
-                    Inscribirme Gratis
-                </button>
-            </div>
-
-            <!-- Torneo 3 -->
-            <div class="glass-card p-6 rounded-2xl border-t-2 border-t-purple-500 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-400 text-xs font-bold">DOMINGO • 17:00h</span>
-                        <span class="text-xs text-slate-400">Abierto</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold mb-2">Tarde de Cartas & Retro</h3>
-                    <p class="text-slate-400 text-sm mb-6">Intercambio de cartas Pokémon/Magic y partidas libres a Street Fighter II en recreativa.</p>
-                </div>
-                <button onclick="registerTournament(this, 'Tarde Retro')" class="w-full py-2.5 rounded-xl border border-purple-500/50 text-purple-300 hover:bg-purple-600 hover:text-white font-semibold text-sm transition-all">
-                    Confirmar Asistencia
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER & UBICACIÓN -->
-    <footer id="ubicacion" class="border-t border-white/10 bg-bobal-900/50 mt-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid md:grid-cols-3 gap-8 items-center">
-                <div>
-                    <span class="font-display font-bold text-xl text-white block">VENDIMIA GAMER</span>
-                    <p class="text-slate-400 text-sm mt-2">Calle Real, 24 • 46300 Utiel, Valencia</p>
-                    <p class="text-slate-500 text-xs mt-1">Lun - Sáb: 10:00–14:00 y 17:00–20:30</p>
-                </div>
-                <div class="flex justify-start md:justify-center gap-6 text-sm text-slate-400">
-                    <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-neon-cyan"></i> Envío gratis a Requena y aldeas</span>
-                </div>
-                <div class="flex md:justify-end gap-4">
-                    <a href="#" class="p-2.5 glass-card rounded-lg hover:text-neon-pink transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                    <a href="#" class="p-2.5 glass-card rounded-lg hover:text-neon-cyan transition-colors"><i data-lucide="twitch" class="w-5 h-5"></i></a>
-                    <a href="#" class="p-2.5 glass-card rounded-lg hover:text-neon-lime transition-colors"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- DRAWER CARRITO LATERAL -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-bobal-950 border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl">
-            <div>
-                <div class="flex items-center justify-between pb-6 border-b border-white/10">
-                    <h3 class="font-display text-xl font-bold flex items-center gap-2">
-                        <i data-lucide="shopping-bag" class="text-neon-pink"></i> Tu Reserva
-                    </h3>
-                    <button onclick="toggleCart()" class="p-2 text-slate-400 hover:text-white"><i data-lucide="x"></i></button>
-                </div>
-                <div id="cart-items" class="py-6 space-y-4 max-h-[60vh] overflow-y-auto">
-                    <!-- Items del carrito -->
-                </div>
-            </div>
-
-            <div class="pt-6 border-t border-white/10 space-y-4">
-                <div class="flex justify-between text-lg font-bold">
-                    <span>Total estimado:</span>
-                    <span id="cart-total" class="text-neon-cyan">0.00 €</span>
-                </div>
-                <button onclick="checkout()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-bobal-500 to-neon-pink font-bold text-white shadow-lg hover:opacity-90 transition-all">
-                    Reservar para Recoger en Utiel
-                </button>
-            </div>
-        </div>
+<section id="categorias">
+  <div class="eyebrow">ENCUENTRA TU PLATAFORMA</div>
+  <h2 class="section-title">¿A QUÉ JUEGAS?</h2>
+  <p class="subtitle">Elige tu plataforma favorita.</p>
+  <div class="categories">
+    <div class="category" onclick="filterPlatform('PS5')">
+      <div class="emoji">🎮</div><strong>PLAYSTATION</strong>
     </div>
-
-    <!-- NOTIFICACIÓN TOAST -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 glass-card border-l-4 border-l-neon-lime px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
-        <i data-lucide="check-circle" class="text-neon-lime w-5 h-5"></i>
-        <span id="toast-msg" class="text-sm font-medium text-white">Acción completada</span>
+    <div class="category" onclick="filterPlatform('XBOX')">
+      <div class="emoji">🟢</div><strong>XBOX</strong>
     </div>
+    <div class="category" onclick="filterPlatform('SWITCH')">
+      <div class="emoji">🔴</div><strong>NINTENDO</strong>
+    </div>
+    <div class="category" onclick="filterPlatform('PC')">
+      <div class="emoji">🖥️</div><strong>PC GAMING</strong>
+    </div>
+  </div>
+</section>
 
-    <!-- JAVASCRIPT INTERACTIVO -->
-    <script>
-        // Base de datos simulada de productos
-        const games = [
-            { id: 1, title: "Astro Bot", platform: "PS5", price: 64.95, tag: "Novedad", color: "from-blue-600 to-cyan-500", icon: "bot" },
-            { id: 2, title: "Zelda: Echoes of Wisdom", platform: "Switch", price: 54.90, tag: "Top Ventas", color: "from-emerald-600 to-lime-500", icon: "sparkles" },
-            { id: 3, title: "Pokémon Esmeralda (GBA)", platform: "Retro", price: 89.00, tag: "Coleccionista", color: "from-green-700 to-emerald-400", icon: "gem" },
-            { id: 4, title: "Elden Ring: Shadow Edition", platform: "PS5", price: 69.95, tag: "Última unidad", color: "from-amber-600 to-yellow-500", icon: "sword" },
-            { id: 5, title: "Super Mario Odyssey", platform: "Switch", price: 46.95, tag: "En Stock", color: "from-red-600 to-rose-500", icon: "flame" },
-            { id: 6, title: "Final Fantasy VII (PS1)", platform: "Retro", price: 45.00, tag: "PAL España", color: "from-indigo-700 to-purple-500", icon: "disc" },
-            { id: 7, title: "Silent Hill 2 Remake", platform: "PS5", price: 62.50, tag: "Novedad", color: "from-slate-700 to-zinc-500", icon: "ghost" },
-            { id: 8, title: "Mario Kart 8 Deluxe", platform: "Switch", price: 49.90, tag: "Imprescindible", color: "from-sky-600 to-indigo-500", icon: "trophy" }
-        ];
+<section id="catalogo">
+  <div class="eyebrow">NUESTRO INVENTARIO</div>
+  <h2 class="section-title">CATÁLOGO GAMING</h2>
+  <p class="subtitle">Encuentra tu próximo videojuego favorito.</p>
 
-        let currentPlatform = 'ALL';
-        let cart = [];
+  <div class="toolbar">
+    <input id="search" placeholder="🔎 Buscar videojuegos..." oninput="renderProducts()">
+    <select id="platform" onchange="renderProducts()">
+      <option value="TODOS">Todas las plataformas</option>
+      <option value="PS5">PlayStation 5</option>
+      <option value="XBOX">Xbox</option>
+      <option value="SWITCH">Nintendo Switch</option>
+      <option value="PC">PC</option>
+    </select>
+    <select id="sort" onchange="renderProducts()">
+      <option value="default">Ordenar por</option>
+      <option value="low">Menor precio</option>
+      <option value="high">Mayor precio</option>
+    </select>
+  </div>
+  <div class="products" id="products"></div>
+</section>
 
-        // Renderizar tarjetas de juegos
-        function renderGames() {
-            const grid = document.getElementById('games-grid');
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            
-            const filtered = games.filter(g => {
-                const matchesPlatform = currentPlatform === 'ALL' || g.platform === currentPlatform;
-                const matchesSearch = g.title.toLowerCase().includes(search);
-                return matchesPlatform && matchesSearch;
-            });
+<section>
+  <div class="promo">
+    <div>
+      <div class="eyebrow">OFERTA ESPECIAL</div>
+      <h2>¡MODO AHORRO ACTIVADO!</h2>
+      <p>Descubre nuestras promociones ficticias.<br>
+      Más gaming, menos gasto.</p>
+    </div>
+    <a href="#catalogo" class="primary">VER OFERTAS →</a>
+  </div>
+</section>
 
-            grid.innerHTML = filtered.map(game => `
-                <div class="game-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-white/20 transition-all duration-300">
-                    <div>
-                        <!-- Portada estilizada -->
-                        <div class="h-44 bg-gradient-to-br ${game.color} relative p-5 flex flex-col justify-between overflow-hidden">
-                            <div class="flex justify-between items-start z-10">
-                                <span class="px-2.5 py-1 rounded-md bg-black/50 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white">${game.platform}</span>
-                                <span class="px-2 py-0.5 rounded bg-white/20 backdrop-blur-md text-[10px] font-semibold text-white">${game.tag}</span>
-                            </div>
-                            <i data-lucide="${game.icon}" class="game-img w-24 h-24 text-white/25 absolute -right-3 -bottom-3 transition-transform duration-500"></i>
-                        </div>
-                        
-                        <div class="p-5">
-                            <h3 class="font-display font-bold text-lg text-white leading-snug mb-1 group-hover:text-neon-cyan transition-colors">${game.title}</h3>
-                            <p class="text-xs text-slate-400 flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-neon-lime"></span> Disponible en tienda Utiel
-                            </p>
-                        </div>
-                    </div>
+<footer id="contacto">
+  <div class="footer-content">
+    <div>
+      <h3 class="logo">UTIEL <span>GAME ZONE</span></h3>
+      <p>Tu universo gaming en Utiel.</p>
+      <p>Videojuegos · Accesorios · Diversión</p>
+    </div>
+    <div>
+      <h3>CONTACTO</h3>
+      <p>📍 Utiel, Valencia</p>
+      <p>✉️ hola@utielgamezone.es</p>
+      <p>📱 600 000 000 (ficticio)</p>
+    </div>
+    <div>
+      <h3>INFORMACIÓN</h3>
+      <p><a href="#catalogo">Catálogo</a></p>
+      <p><a href="#categorias">Plataformas</a></p>
+      <p>Demo de tienda ficticia</p>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:35px">
+    © 2026 UTIEL GAME ZONE · Proyecto de demostración.
+    Productos, precios y contacto ficticios.
+  </p>
+</footer>
 
-                    <div class="px-5 pb-5 pt-2 flex items-center justify-between">
-                        <span class="font-display text-xl font-bold text-white">${game.price.toFixed(2)} €</span>
-                        <button onclick="addToCart(${game.id})" class="p-2.5 rounded-xl bg-white/10 hover:bg-neon-pink text-white transition-colors" title="Añadir a reserva">
-                            <i data-lucide="plus" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart" id="cart">
+  <div class="cart-header">
+    <h2>🛒 Tu carrito</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="total">Total: <span id="total">0,00 €</span></div>
+  <button class="checkout" onclick="checkout()">FINALIZAR DEMO</button>
+  <p style="color:#aaa;font-size:11px;margin-top:15px">
+    Simulación: no se realizan pagos reales.
+  </p>
+</aside>
+<div class="toast" id="toast"></div>
 
-            lucide.createIcons();
-        }
+<script>
+const products = [
+ {id:1,name:"Spider-Man 2",platform:"PS5",price:49.99,tag:"MÁS VENDIDO",img:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=600"},
+ {id:2,name:"God of War Ragnarök",platform:"PS5",price:44.99,tag:"OFERTA",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
+ {id:3,name:"Forza Horizon 5",platform:"XBOX",price:39.99,tag:"POPULAR",img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
+ {id:4,name:"Halo Infinite",platform:"XBOX",price:29.99,tag:"OFERTA",img:"https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600"},
+ {id:5,name:"Mario Kart 8 Deluxe",platform:"SWITCH",price:42.99,tag:"FAVORITO",img:"https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600"},
+ {id:6,name:"Zelda: Tears of the Kingdom",platform:"SWITCH",price:54.99,tag:"NOVEDAD",img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
+ {id:7,name:"Minecraft",platform:"PC",price:24.99,tag:"CLÁSICO",img:"https://images.unsplash.com/photo-1587573089734-09cb69c0f2e4?w=600"},
+ {id:8,name:"Cyberpunk 2077",platform:"PC",price:34.99,tag:"OFERTA",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
+ {id:9,name:"Auriculares Gaming RGB",platform:"PC",price:39.99,tag:"ACCESORIO",img:"https://images.unsplash.com/photo-1599669454699-248893623440?w=600"},
+ {id:10,name:"Mando Pro Wireless",platform:"SWITCH",price:49.99,tag:"ACCESORIO",img:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600"},
+ {id:11,name:"Teclado Mecánico RGB",platform:"PC",price:59.99,tag:"GAMING",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"},
+ {id:12,name:"Mando DualSense",platform:"PS5",price:64.99,tag:"ACCESORIO",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=600"}
+];
 
-        // Filtros
-        function setPlatform(platform, btn) {
-            currentPlatform = platform;
-            document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('bg-bobal-600', 'text-white');
-                b.classList.add('text-slate-400');
-            });
-            btn.classList.add('bg-bobal-600', 'text-white');
-            btn.classList.remove('text-slate-400');
-            renderGames();
-        }
+let cart = [];
 
-        function filterGames() {
-            renderGames();
-        }
+function money(value){
+ return value.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+}
 
-        // Calculadora Plan Renove
-        function calculateTrade() {
-            const base = parseFloat(document.getElementById('trade-type').value);
-            const mult = parseFloat(document.getElementById('trade-condition').value);
-            const total = (base * mult).toFixed(2);
-            document.getElementById('trade-result').innerText = `${total} €`;
-        }
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const platform=document.getElementById("platform").value;
+ const sort=document.getElementById("sort").value;
+ let list=products.filter(p=>
+   p.name.toLowerCase().includes(query) &&
+   (platform==="TODOS" || p.platform===platform)
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
 
-        // Lógica de Carrito / Reserva
-        function addToCart(id) {
-            const item = games.find(g => g.id === id);
-            cart.push(item);
-            updateCartUI();
-            showToast(`"${item.title}" añadido a tu reserva`);
-        }
+ document.getElementById("products").innerHTML=list.length
+ ? list.map(p=>`
+  <article class="product">
+   <span class="badge">${p.tag}</span>
+   <img src="${p.img}" alt="${p.name}" loading="lazy">
+   <div class="product-info">
+    <span class="tag">${p.platform}</span>
+    <h3>${p.name}</h3>
+    <p>Producto de demostración · Excelente experiencia gaming.</p>
+    <div class="price-row">
+     <span class="price">${money(p.price)}</span>
+     <button class="add" onclick="addToCart(${p.id})">+ Añadir</button>
+    </div>
+   </div>
+  </article>`).join("")
+ : '<p>No se han encontrado productos.</p>';
+}
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
+function filterPlatform(platform){
+ document.getElementById("platform").value=platform;
+ document.getElementById("catalogo").scrollIntoView();
+ renderProducts();
+}
 
-        function updateCartUI() {
-            document.getElementById('cart-badge').innerText = cart.length;
-            const container = document.getElementById('cart-items');
-            
-            if (cart.length === 0) {
-                container.innerHTML = `<p class="text-slate-500 text-sm text-center py-10">Aún no has seleccionado ningún juego para reservar.</p>`;
-                document.getElementById('cart-total').innerText = '0.00 €';
-                return;
-            }
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ const existing=cart.find(x=>x.id===id);
+ if(existing)existing.qty++;
+ else cart.push({...p,qty:1});
+ updateCart();
+ showToast("¡"+p.name+" añadido al carrito!");
+}
 
-            let total = 0;
-            container.innerHTML = cart.map((item, idx) => {
-                total += item.price;
-                return `
-                    <div class="flex items-center justify-between bg-white/5 p-3 rounded-xl">
-                        <div>
-                            <h4 class="text-sm font-bold text-white">${item.title}</h4>
-                            <span class="text-xs text-slate-400">${item.platform} • ${item.price.toFixed(2)} €</span>
-                        </div>
-                        <button onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-500 p-1">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                `;
-            }).join('');
+function updateCart(){
+ const count=cart.reduce((sum,p)=>sum+p.qty,0);
+ const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+ document.getElementById("cart-count").textContent=count;
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("cart-items").innerHTML=cart.length
+ ? cart.map(p=>`
+  <div class="cart-item">
+   <div><strong>${p.name}</strong><br>
+   <small>${p.qty} × ${money(p.price)}</small></div>
+   <button class="remove" onclick="removeItem(${p.id})">Eliminar</button>
+  </div>`).join("")
+ : '<p class="empty">Tu carrito está vacío. ¡Añade algún juego!</p>';
+}
 
-            document.getElementById('cart-total').innerText = `${total.toFixed(2)} €`;
-            lucide.createIcons();
-        }
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
 
-        function toggleCart() {
-            const drawer = document.getElementById('cart-drawer');
-            drawer.classList.toggle('hidden');
-        }
+function openCart(){
+ document.getElementById("cart").classList.add("open");
+ document.getElementById("overlay").classList.add("open");
+}
+function closeCart(){
+ document.getElementById("cart").classList.remove("open");
+ document.getElementById("overlay").classList.remove("open");
+}
 
-        function checkout() {
-            if (cart.length === 0) return;
-            cart = [];
-            updateCartUI();
-            toggleCart();
-            showToast('¡Reserva confirmada! Te esperamos en Calle Real (Utiel).');
-        }
+function checkout(){
+ if(!cart.length){
+  showToast("¡Tu carrito está vacío!");
+  return;
+ }
+ alert("¡Pedido de demostración realizado!\n\nTotal: "+
+ document.getElementById("total").textContent+
+ "\n\nNo se ha realizado ningún pago real.");
+ cart=[];
+ updateCart();
+ closeCart();
+}
 
-        // Inscripción Torneos
-        function registerTournament(btn, name) {
-            btn.innerText = "✓ Plaza Reservada";
-            btn.classList.add('bg-neon-lime/20', 'border-neon-lime', 'text-neon-lime');
-            btn.disabled = true;
-            showToast(`¡Apuntado al torneo de ${name}!`);
-        }
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ setTimeout(()=>toast.style.display="none",2200);
+}
 
-        // Sistema de Notificaciones
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').innerText = message;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
-        }
-
-        // Inicialización
-        renderGames();
-        updateCartUI();
-        lucide.createIcons();
-    </script>
+renderProducts();
+updateCart();
+</script>
 </body>
 </html>
